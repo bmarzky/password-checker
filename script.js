@@ -37,6 +37,7 @@ async function checkPassword() {
 
     // Rating
     const rating = score < 30 ? "Weak" : score < 60 ? "Medium" : "Strong";
+    animateProgressBar(score);
 
     // Tampilkan sementara status checking
     document.getElementById("result").innerHTML = `
@@ -94,7 +95,6 @@ function animateProgressBar(score) {
     else if (score < 60) percent = 60; // Medium
     else percent = 100;                // Strong
 
-    bar.style.width = "0%"; // reset
-    setTimeout(() => bar.style.width = percent + "%", 50);
+    bar.style.width = percent + "%"; // animasinya dari transition di CSS
 }
 
